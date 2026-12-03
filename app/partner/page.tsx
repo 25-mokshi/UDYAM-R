@@ -40,7 +40,7 @@ export default function PartnerDeskPage() {
     };
     update(current => ({ ...current, briefs: [brief, ...current.briefs] }));
     event.currentTarget.reset(); setBriefErrors({});
-    setBriefMessage(brief.status === "published" ? "Brief published in this browser. Learners using this same workspace can now see it." : "Draft saved locally. Confirm the partner request and reviewer before publishing.");
+    setBriefMessage(brief.status === "published" ? "Brief published. Learners can now apply." : "Draft saved. Confirm the partner request and reviewer before publishing.");
   }
 
   function publishBrief(id: string) {
@@ -101,7 +101,7 @@ export default function PartnerDeskPage() {
     };
     update(current => ({ ...current, opportunities: [opportunity, ...current.opportunities] }));
     event.currentTarget.reset(); setOpportunityErrors({});
-    setOpportunityMessage(opportunity.status === "published" ? "Confirmed listing published locally." : "Listing saved as a draft. Confirm with the partner before publishing.");
+    setOpportunityMessage(opportunity.status === "published" ? "Confirmed listing published." : "Listing saved as a draft. Confirm with the partner before publishing.");
   }
 
   if (!ready) return <div className="loading-surface">Loading this workspace…</div>;
@@ -111,7 +111,7 @@ export default function PartnerDeskPage() {
 
   return <>
     <div className="partner-page">
-    <PageHeading eyebrow="PARTNER AND COHORT COORDINATION" title="Partner desk." detail="Turn an approved request into a brief learners can take on, then review applications and referrals from this device." action={<Status>Local workspace</Status>} />
+    <PageHeading eyebrow="PARTNER AND COHORT COORDINATION" title="Partner desk." detail="Turn an approved request into a brief learners can take on, then review applications and referrals." action={<Status>Partner workspace</Status>} />
     <div className="partner-workflow"><span>01 · Confirm the request</span><i>→</i><span>02 · Agree on completion</span><i>→</i><span>03 · Review and hand over</span></div>
     <div className="partner-layout">
       <div className="partner-main-column">
@@ -137,11 +137,11 @@ export default function PartnerDeskPage() {
           </form>
         </section>
 
-        <section className="panel partner-section"><div className="panel-heading"><div><h2>Briefs in this workspace</h2><p>Drafts stay private to this browser until published.</p></div><span className="subtle">{activeBriefs.length} total</span></div>
-          {activeBriefs.length ? <div className="draft-list">{activeBriefs.map(brief => <div className="draft-row" key={brief.id}><div><h3>{brief.title}</h3><p>{brief.partnerName} · {brief.status === "published" ? "Visible to learners here" : "Draft · not visible to learners"}</p></div><div className="row-actions">{brief.status === "draft" ? <button className="button button-small" onClick={() => publishBrief(brief.id)}>{brief.clientConfirmed ? "Publish" : "Confirm & publish"}</button> : <button className="button button-light button-small" onClick={() => closeBrief(brief.id)}>Close brief</button>}<Status tone={brief.status === "published" ? "green" : "amber"}>{brief.status}</Status></div></div>)}</div> : <p className="quiet-empty">No briefs have been added to this browser yet.</p>}
+        <section className="panel partner-section"><div className="panel-heading"><div><h2>Briefs in this workspace</h2><p>Drafts remain unpublished until you’re ready to share them.</p></div><span className="subtle">{activeBriefs.length} total</span></div>
+          {activeBriefs.length ? <div className="draft-list">{activeBriefs.map(brief => <div className="draft-row" key={brief.id}><div><h3>{brief.title}</h3><p>{brief.partnerName} · {brief.status === "published" ? "Published for learners" : "Draft · unpublished"}</p></div><div className="row-actions">{brief.status === "draft" ? <button className="button button-small" onClick={() => publishBrief(brief.id)}>{brief.clientConfirmed ? "Publish" : "Confirm & publish"}</button> : <button className="button button-light button-small" onClick={() => closeBrief(brief.id)}>Close brief</button>}<Status tone={brief.status === "published" ? "green" : "amber"}>{brief.status}</Status></div></div>)}</div> : <p className="quiet-empty">No briefs yet.</p>}
         </section>
 
-        <section className="panel partner-section"><div className="panel-heading"><div><h2>Applications to review</h2><p>A request is only shared within this same browser workspace.</p></div><span className="subtle">{pendingApplications.length} pending</span></div>
+        <section className="panel partner-section"><div className="panel-heading"><div><h2>Applications to review</h2><p>Review learner requests and assign accepted learners to a team.</p></div><span className="subtle">{pendingApplications.length} pending</span></div>
           {pendingApplications.length ? <div>{pendingApplications.map(application => {const brief = state.briefs.find(item => item.id === application.briefId); return <div className="application-row" key={application.id}><div><h3>{application.learnerName} <span className="application-meta">for {brief?.title ?? "a brief"}</span></h3><p>{application.contribution}</p><div className="application-meta">Response shared with consent · {new Date(application.createdAt).toLocaleDateString()}</div></div><div className="row-actions"><button className="button button-light button-small" onClick={() => reviewApplication(application.id, "declined")}>Decline</button><button className="button button-small" onClick={() => reviewApplication(application.id, "accepted")}>Accept & assign</button></div></div>;})}</div> : <p className="quiet-empty">No learner requests to review yet.</p>}
         </section>
 
@@ -158,7 +158,7 @@ export default function PartnerDeskPage() {
           {opportunities.length > 0 && <div className="draft-list opportunity-drafts">{opportunities.map(item => <div className="draft-row" key={item.id}><div><h3>{item.title}</h3><p>{item.partnerName} · checked by {item.checkedBy}</p></div><div className="row-actions">{item.status === "draft" && <button className="button button-small" onClick={() => publishOpportunity(item.id)}>{item.confirmedByPartner ? "Publish" : "Confirm & publish"}</button>}<Status tone={item.status === "published" ? "green" : "amber"}>{item.status}</Status></div></div>)}</div>}
         </section>
       </div>
-      <aside className="partner-aside"><div className="review-guard"><div className="eyebrow">A USEFUL BRIEF HAS</div><h2>Enough detail to say yes responsibly.</h2><ul><li><span>01</span>A real request from an approved partner</li><li><span>02</span>One bounded outcome and observable criteria</li><li><span>03</span>A named reviewer and agreed feedback window</li><li><span>04</span>Clear time and compensation terms</li></ul></div><div className="local-notice"><span>◉</span><p>This frontend saves its workspace in this browser only. It does not notify partners or other learners.</p></div></aside>
+      <aside className="partner-aside"><div className="review-guard"><div className="eyebrow">A USEFUL BRIEF HAS</div><h2>Enough detail to say yes responsibly.</h2><ul><li><span>01</span>A real request from an approved partner</li><li><span>02</span>One bounded outcome and observable criteria</li><li><span>03</span>A named reviewer and agreed feedback window</li><li><span>04</span>Clear time and compensation terms</li></ul></div><div className="local-notice"><span>✳</span><p>Use the partner’s wording and agree on timing, scope, and review before a team begins.</p></div></aside>
     </div>
     </div>
   </>;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useUdyamStore } from "@/components/store-provider";
-import { FormError, LocalNotice, PageHeading, Status } from "@/components/ui";
+import { FormError, PageHeading, Status } from "@/components/ui";
 import { createId, formatDate } from "@/lib/models";
 import { applicationFormSchema } from "@/lib/validation";
 
@@ -38,11 +38,11 @@ export default function BriefDetailPage() {
     update(current => ({ ...current, applications: [...current.applications, application] }));
     setSubmittedApplicationId(application.id);
     setErrors({});
-    setSuccess("Your request is saved in this browser and visible in the Partner desk on this device. It has not been sent to the partner.");
+    setSuccess("Your request has been recorded. The partner team can review your interest.");
   }
 
   if (!ready) return <div className="loading-surface">Loading this workspace…</div>;
-  if (!brief || brief.status !== "published") return <div className="back-link"><Link className="text-link" href="/briefs">← Back to briefs</Link><div className="empty-state detail-empty"><span className="empty-mark">✳</span><h2>This brief isn’t available.</h2><p>It may be a draft, closed, or not present in this browser yet.</p><Link className="button" href="/briefs">Browse open briefs</Link></div></div>;
+  if (!brief || brief.status !== "published") return <div className="back-link"><Link className="text-link" href="/briefs">← Back to briefs</Link><div className="empty-state detail-empty"><span className="empty-mark">✳</span><h2>This brief isn’t available.</h2><p>It may be unpublished or closed.</p><Link className="button" href="/briefs">Browse open briefs</Link></div></div>;
 
   return <>
     <div className="back-link"><Link className="text-link" href="/briefs">← All briefs</Link></div>
@@ -56,14 +56,13 @@ export default function BriefDetailPage() {
       </div>
       <aside className="sticky-panel">
         <section className="detail-section"><div className="panel-heading"><h2>Before you apply</h2></div><dl className="meta-list"><div><dt>Partner</dt><dd>{brief.partnerName}</dd></div><div><dt>Time estimate</dt><dd>{brief.effortHours} hours</dd></div><div><dt>Agreed deadline</dt><dd>{formatDate(brief.deadline)}</dd></div><div><dt>Arrangement</dt><dd>{brief.commitment}</dd></div><div><dt>Review by</dt><dd>{brief.reviewerName}</dd></div></dl><hr className="rule" />
-          {priorApplication && priorApplication.status !== "declined" ? <div className="application-state"><Status tone={priorApplication.status === "accepted" ? "green" : "amber"}>{priorApplication.status.replaceAll("_", " ")}</Status><p>{priorApplication.status === "pending" ? "Your interest is saved locally. The partner desk can review it from this browser." : "You’ve been added to the project."}</p>{linkedProject && <Link className="button button-small" href={`/projects/${linkedProject.id}`}>Open project <span>→</span></Link>}</div> : <form className="apply-form" onSubmit={submitApplication}>
+          {priorApplication && priorApplication.status !== "declined" ? <div className="application-state"><Status tone={priorApplication.status === "accepted" ? "green" : "amber"}>{priorApplication.status.replaceAll("_", " ")}</Status><p>{priorApplication.status === "pending" ? "Your interest has been recorded. The partner team can review your request." : "You’ve been added to the project."}</p>{linkedProject && <Link className="button button-small" href={`/projects/${linkedProject.id}`}>Open project <span>→</span></Link>}</div> : <form className="apply-form" onSubmit={submitApplication}>
             {priorApplication?.status === "declined" && <div className="form-banner">The earlier request was declined. You can send another request with an updated note.</div>}
             <div className="field"><label htmlFor="learnerName">Your name<span className="required">*</span></label><input id="learnerName" name="learnerName" autoComplete="name" placeholder="Name you use for project work" /><FormError>{errors.learnerName}</FormError></div>
             <div className="field"><label htmlFor="contribution">How would you approach this?</label><textarea id="contribution" name="contribution" placeholder="A few sentences about your interest and contribution…" /><FormError>{errors.contribution}</FormError></div>
             <label className="check-row"><input type="checkbox" name="consentToShare" /><span>I agree that my name and response can be shared with this named partner for this brief.</span></label><FormError>{errors.consentToShare}</FormError>
             {success && <p className="form-success">{success}</p>}
             <button className="button full-button" type="submit">Request to join <span>→</span></button>
-            <LocalNotice>Your request stays in this browser. This frontend does not contact the partner.</LocalNotice>
           </form>}
         </section>
       </aside>
