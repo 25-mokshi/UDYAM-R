@@ -1,6 +1,6 @@
 # Udyam frontend
 
-The separate Next.js App Router frontend for the Udyam campus project. It uses React, TypeScript, Zod validation, and browser `localStorage`. There are no seeded partner stories or accepted portfolio examples: briefs, opportunities, applications, projects, reviews, and outcomes are created through the interface.
+The Udyam frontend for the campus project, built with React, TypeScript, Vite, and React Router. It uses Zod validation and browser `localStorage`. There are no seeded partner stories or accepted portfolio examples: briefs, opportunities, applications, projects, reviews, and outcomes are created through the interface.
 
 ## Run locally
 
@@ -9,7 +9,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open the local address printed by Vite (usually `http://localhost:5173`).
+
+Node.js is used by Vite to run development and create the static build; this project does not include a Node.js backend server.
 
 ## Workflows included
 

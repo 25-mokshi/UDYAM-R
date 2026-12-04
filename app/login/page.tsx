@@ -1,20 +1,18 @@
-"use client";
-
-import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
+import { Link } from "@/components/router-link";
 import { useUdyamStore } from "@/components/store-provider";
 import { FormError } from "@/components/ui";
 import { loginSchema } from "@/lib/validation";
 
 export default function LoginPage() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { state, ready, update } = useUdyamStore();
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    if (ready && state.profile) router.replace("/dashboard");
-  }, [ready, state.profile, router]);
+    if (ready && state.profile) navigate("/dashboard", { replace: true });
+  }, [ready, state.profile, navigate]);
 
   function continueToWorkspace(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,7 +25,7 @@ export default function LoginPage() {
       return;
     }
     update(current => ({ ...current, profile: { name: result.data.name, role: result.data.role, organization: result.data.organization } }));
-    router.replace("/dashboard");
+    navigate("/dashboard", { replace: true });
   }
 
   return <main className="login-layout">

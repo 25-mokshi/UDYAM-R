@@ -1,8 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams } from "react-router-dom";
 import { FormEvent, useState } from "react";
+import { Link } from "@/components/router-link";
 import { useUdyamStore } from "@/components/store-provider";
 import { FormError, PageHeading, Status } from "@/components/ui";
 import { createId, formatDate } from "@/lib/models";
@@ -10,7 +8,7 @@ import { checkInSchema, reviewSchema } from "@/lib/validation";
 
 export default function ProjectDetailPage() {
   const params = useParams<{ id: string }>();
-  const projectId = params.id;
+  const projectId = params.id ?? "";
   const { state, ready, update } = useUdyamStore();
   const [checkInErrors, setCheckInErrors] = useState<Record<string, string>>({});
   const [reviewErrors, setReviewErrors] = useState<Record<string, string>>({});

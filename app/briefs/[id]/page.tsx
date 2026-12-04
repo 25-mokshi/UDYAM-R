@@ -1,8 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams } from "react-router-dom";
 import { FormEvent, useState } from "react";
+import { Link } from "@/components/router-link";
 import { useUdyamStore } from "@/components/store-provider";
 import { FormError, PageHeading, Status } from "@/components/ui";
 import { createId, formatDate } from "@/lib/models";
@@ -10,7 +8,7 @@ import { applicationFormSchema } from "@/lib/validation";
 
 export default function BriefDetailPage() {
   const params = useParams<{ id: string }>();
-  const briefId = params.id;
+  const briefId = params.id ?? "";
   const { state, ready, update } = useUdyamStore();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [success, setSuccess] = useState("");

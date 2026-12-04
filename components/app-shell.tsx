@@ -1,9 +1,7 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useUdyamStore } from "@/components/store-provider";
+import { Link } from "@/components/router-link";
 
 const links = [
   { href: "/dashboard", label: "Overview", glyph: "⌂" },
@@ -18,16 +16,16 @@ function activeFor(pathname: string, href: string) {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const router = useRouter();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { state, ready, reset, update } = useUdyamStore();
   const publishedCount = state.briefs.filter(brief => brief.status === "published").length;
 
   useEffect(() => {
     if (!ready) return;
-    if (!state.profile && pathname !== "/login" && pathname !== "/") router.replace("/login");
-    if (state.profile && pathname === "/login") router.replace("/dashboard");
-  }, [ready, state.profile, pathname, router]);
+    if (!state.profile && pathname !== "/login" && pathname !== "/") navigate("/login", { replace: true });
+    if (state.profile && pathname === "/login") navigate("/dashboard", { replace: true });
+  }, [ready, state.profile, pathname, navigate]);
 
   if (pathname === "/login" || pathname === "/") return <>{children}</>;
   if (!ready || !state.profile) return <main className="entry-loading">Opening your workspace…</main>;
@@ -38,7 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   function handleSignOut() {
     update(current => ({ ...current, profile: null }));
-    router.replace("/login");
+    navigate("/login", { replace: true });
   }
 
   return (

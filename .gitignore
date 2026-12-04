@@ -1,6 +1,7 @@
 node_modules/
 .next/
-out/
+dist/
+*.local
 coverage/
 *.tsbuildinfo
 .DS_Store

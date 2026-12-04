@@ -1,5 +1,3 @@
-"use client";
-
 import { FormEvent, useState } from "react";
 import { useUdyamStore } from "@/components/store-provider";
 import { EmptyState, PageHeading, Status } from "@/components/ui";

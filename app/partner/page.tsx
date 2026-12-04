@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/components/router-link";
 import { FormEvent, useState } from "react";
 import { useUdyamStore } from "@/components/store-provider";
 import { EmptyState, FormError, PageHeading, Status } from "@/components/ui";
