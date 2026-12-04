@@ -1,29 +1,34 @@
-# Udyam frontend
+# Udyam Frontend
 
-The Udyam frontend for the campus project, built with React, TypeScript, Vite, and React Router. It uses Zod validation and browser `localStorage`. There are no seeded partner stories or accepted portfolio examples: briefs, opportunities, applications, projects, reviews, and outcomes are created through the interface.
+React + TypeScript + Vite frontend for the Udyam project.
 
 ## Run locally
 
-```sh
+```bash
 npm install
 npm run dev
 ```
 
-Open the local address printed by Vite (usually `http://localhost:5173`).
+Open the local URL printed by Vite (usually http://localhost:5173).
 
-Node.js is used by Vite to run development and create the static build; this project does not include a Node.js backend server.
+## Production build
 
-## Workflows included
+```bash
+npm run build
+```
 
-- Local sign-in screen: choose a student or partner workspace profile. This does not create an account or authenticate a person.
-- Partner desk: create a brief, record partner/reviewer confirmation, publish or close it, review learner requests, and assign accepted requests to projects.
-- Learner workspace: browse and search published briefs, request to join with consent, record criteria progress and private check-ins, and submit a real handover link for review.
-- Reviewer workflow: the named reviewer can leave feedback, request changes, or accept the deliverable after criteria are complete.
-- Portfolio: accepted projects appear with their original brief context, reviewer, date, and handover link.
-- Opportunities: partner-confirmed listings can be published and learners can record interest or applications with explicit consent.
+## Workspaces
 
-## Local data and limits
+- **Public landing:** overview of Udyam and the six-stage work journey.
+- **Participant (student):** browse briefs, apply, track projects and milestones, and view accepted portfolio outcomes.
+- **Operator (campus/partner):** create and publish briefs, review applications, assign participants, and manage opportunity listings.
+- **Reviewer:** see projects assigned to the matching reviewer name and review submitted deliverables against agreed criteria.
+- **Administrator:** view platform-level counts and navigate across briefs, projects, outcomes, and partner operations.
 
-All editable application data is stored in the browser under `udyam-app-state-v1`. It is scoped to the current browser profile and device; it does not sync between learners, contacts, or reviewers. The Partner desk and reviewer forms support local workflow validation, but the frontend has no authentication, server, API, database, or identity verification. Do not use browser-only data as a shared production record. Clearing site data removes the workspace.
+## Data and integration note
 
-Typography uses device fonts (Charter/Iowan/Georgia for headings and Avenir/system UI for body copy). The app does not download web fonts or use stock photos. The visual system is intentionally quiet and content-led so actual partner requests and learner work carry the page.
+This is a frontend prototype. State is stored in the current browser's localStorage; it is not a shared database, secure authentication system, or backend role-permission layer. Role selection is for demonstrating the corresponding frontend workspace. Connect the team's backend and enforce authorization server-side before production use.
+
+## Design note
+
+The original Udyam light theme, color tokens, typography, shared components, and page styling are retained. The public landing page and role-specific views were added using the existing design system; no dark-theme replacement was applied.

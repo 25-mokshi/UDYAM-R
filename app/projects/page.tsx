@@ -5,12 +5,13 @@ import { formatDate } from "@/lib/models";
 
 export default function ProjectsPage() {
   const { state, ready } = useUdyamStore();
-  const active = state.projects.filter(project => project.status !== "accepted");
-  const completed = state.projects.filter(project => project.status === "accepted");
+  const visibleProjects = state.profile?.role === "reviewer" ? state.projects.filter(project => project.reviewerName.toLowerCase() === state.profile?.name.toLowerCase()) : state.projects;
+  const active = visibleProjects.filter(project => project.status !== "accepted");
+  const completed = visibleProjects.filter(project => project.status === "accepted");
 
   return <>
-    <PageHeading eyebrow="TEAM DELIVERY" title="Projects, in progress." detail="Keep the brief, agreed criteria, check-ins, and reviewer feedback together." />
-    {!ready ? <div className="loading-surface">Loading your projects…</div> : state.projects.length === 0 ? <EmptyState title="Your first project starts with a brief." detail="When a partner accepts a learner request, the project and its acceptance criteria will be created here." href="/briefs" action="Find a brief" /> : <>
+    <PageHeading eyebrow={state.profile?.role === "reviewer" ? "REVIEW QUEUE" : "TEAM DELIVERY"} title={state.profile?.role === "reviewer" ? "Projects assigned for review." : "Projects, in progress."} detail={state.profile?.role === "reviewer" ? "Open a submission to inspect evidence and record a decision against the agreed criteria." : "Keep the brief, agreed criteria, check-ins, and reviewer feedback together."} />
+    {!ready ? <div className="loading-surface">Loading your projects…</div> : visibleProjects.length === 0 ? <EmptyState title="Your first project starts with a brief." detail="When a partner accepts a learner request, the project and its acceptance criteria will be created here." href="/briefs" action="Find a brief" /> : <>
       {active.length > 0 && <><div className="section-heading"><div><h2>Under way</h2><p>Work that has not yet been accepted by its reviewer.</p></div></div><div className="list-stack">{active.map(project => {
         const done = project.acceptanceCriteria.filter(item => item.complete).length;
         const percent = project.acceptanceCriteria.length ? Math.round(done / project.acceptanceCriteria.length * 100) : 0;

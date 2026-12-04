@@ -3,12 +3,30 @@ import { useEffect } from "react";
 import { useUdyamStore } from "@/components/store-provider";
 import { Link } from "@/components/router-link";
 
-const links = [
+const learnerLinks = [
   { href: "/dashboard", label: "Overview", glyph: "⌂" },
   { href: "/briefs", label: "Find a brief", glyph: "◌" },
   { href: "/projects", label: "My projects", glyph: "▤" },
   { href: "/portfolio", label: "Portfolio", glyph: "▧" },
   { href: "/opportunities", label: "Opportunities", glyph: "↗" },
+];
+const reviewerLinks = [
+  { href: "/dashboard", label: "Overview", glyph: "⌂" },
+  { href: "/projects", label: "Review queue", glyph: "✓" },
+];
+const operatorLinks = [
+  { href: "/dashboard", label: "Overview", glyph: "⌂" },
+  { href: "/partner", label: "Briefs & applications", glyph: "＋" },
+  { href: "/projects", label: "Project delivery", glyph: "▤" },
+  { href: "/opportunities", label: "Opportunities", glyph: "↗" },
+];
+const adminLinks = [
+  { href: "/dashboard", label: "Platform overview", glyph: "⌂" },
+  { href: "/briefs", label: "All briefs", glyph: "◌" },
+  { href: "/projects", label: "All projects", glyph: "▤" },
+  { href: "/portfolio", label: "Outcomes", glyph: "▧" },
+  { href: "/opportunities", label: "Opportunities", glyph: "↗" },
+  { href: "/partner", label: "Partner desk", glyph: "＋" },
 ];
 
 function activeFor(pathname: string, href: string) {
@@ -20,6 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate();
   const { state, ready, reset, update } = useUdyamStore();
   const publishedCount = state.briefs.filter(brief => brief.status === "published").length;
+  const links = state.profile?.role === "admin" ? adminLinks : state.profile?.role === "reviewer" ? reviewerLinks : state.profile?.role === "partner" ? operatorLinks : learnerLinks;
 
   useEffect(() => {
     if (!ready) return;
@@ -46,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
           <span className="brand-name">udyam<span>.</span><small>work that matters</small></span>
         </Link>
-        <div className="side-section-label">LEARNING SPACE</div>
+        <div className="side-section-label">{state.profile.role === "admin" ? "ADMINISTRATION" : state.profile.role === "reviewer" ? "REVIEW WORKSPACE" : state.profile.role === "partner" ? "OPERATOR WORKSPACE" : "LEARNING SPACE"}</div>
         <nav className="side-nav" aria-label="Main navigation">
           {links.map(link => (
             <Link key={link.href} className={`side-link ${activeFor(pathname, link.href) ? "active" : ""}`} href={link.href}>
@@ -54,16 +73,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {link.href === "/briefs" && publishedCount > 0 && <span className="nav-count">{publishedCount}</span>}
             </Link>
           ))}
-          <Link className={`side-link partner-mobile-link ${activeFor(pathname, "/partner") ? "active" : ""}`} href="/partner"><span className="side-glyph" aria-hidden="true">＋</span><span>Partner desk</span></Link>
+
         </nav>
-        <div className="side-section-label side-section-partners">PARTNER TOOLS</div>
-        <nav className="side-nav" aria-label="Partner navigation">
-          <Link className={`side-link ${activeFor(pathname, "/partner") ? "active" : ""}`} href="/partner">
-            <span className="side-glyph" aria-hidden="true">＋</span><span>Partner desk</span>
-          </Link>
-        </nav>
+        {state.profile.role === "student" && <><div className="side-section-label side-section-partners">PARTNER TOOLS</div><nav className="side-nav" aria-label="Partner navigation"><Link className={`side-link ${activeFor(pathname, "/partner") ? "active" : ""}`} href="/partner"><span className="side-glyph" aria-hidden="true">＋</span><span>Partner desk</span></Link></nav></>}
         <div className="sidebar-spacer" />
-        <div className="profile-row"><span className="profile-avatar">{state.profile.name.slice(0,1).toUpperCase()}</span><span className="profile-copy">{state.profile.name}<small>{state.profile.role === "partner" ? state.profile.organization || "Partner workspace" : "Student workspace"}</small></span><button className="more-button" aria-label="Clear workspace data" onClick={handleReset}>···</button></div>
+        <div className="profile-row"><span className="profile-avatar">{state.profile.name.slice(0,1).toUpperCase()}</span><span className="profile-copy">{state.profile.name}<small>{state.profile.role === "partner" ? state.profile.organization || "Operator workspace" : state.profile.role === "reviewer" ? "Reviewer workspace" : state.profile.role === "admin" ? "Administrator" : "Participant workspace"}</small></span><button className="more-button" aria-label="Clear workspace data" onClick={handleReset}>···</button></div>
       </aside>
 
       <main className="main-column">

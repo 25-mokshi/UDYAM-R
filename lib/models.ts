@@ -90,7 +90,7 @@ export interface OpportunityActivity {
 
 export interface WorkspaceProfile {
   name: string;
-  role: "student" | "partner";
+  role: "student" | "partner" | "reviewer" | "admin";
   organization?: string;
 }
 

@@ -5,7 +5,7 @@ import { EMPTY_STATE, type UdyamState } from "@/lib/models";
 const STORAGE_KEY = "udyam-app-state-v1";
 
 const stateSchema = z.object({
-  profile: z.object({ name: z.string(), role: z.enum(["student", "partner"]), organization: z.string().optional() }).nullable().optional(),
+  profile: z.object({ name: z.string(), role: z.enum(["student", "partner", "reviewer", "admin"]), organization: z.string().optional() }).nullable().optional(),
   briefs: z.array(z.any()),
   applications: z.array(z.any()),
   projects: z.array(z.any()),
