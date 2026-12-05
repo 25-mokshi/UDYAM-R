@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const loginSchema = z.object({
   name: z.string().trim().min(2, "Enter your name to continue."),
+  email: z.string().trim().email("Enter a valid email address.").optional(),
   role: z.enum(["student", "partner", "reviewer", "admin"]),
   organization: z.string().trim().max(100, "Keep the organization name under 100 characters.").optional(),
 });

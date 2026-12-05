@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useUdyamStore } from "@/components/store-provider";
 import { Link } from "@/components/router-link";
 
@@ -37,6 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { state, ready, reset, update } = useUdyamStore();
+  const [profileOpen, setProfileOpen] = useState(false);
   const publishedCount = state.briefs.filter(brief => brief.status === "published").length;
   const links = state.profile?.role === "admin" ? adminLinks : state.profile?.role === "reviewer" ? reviewerLinks : state.profile?.role === "partner" ? operatorLinks : learnerLinks;
 
@@ -54,6 +55,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   function handleSignOut() {
+    setProfileOpen(false);
     update(current => ({ ...current, profile: null }));
     navigate("/login", { replace: true });
   }
@@ -73,17 +75,40 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {link.href === "/briefs" && publishedCount > 0 && <span className="nav-count">{publishedCount}</span>}
             </Link>
           ))}
-
+          {state.profile.role === "student" && <Link className={`side-link partner-mobile-link ${activeFor(pathname, "/partner") ? "active" : ""}`} href="/partner"><span className="side-glyph" aria-hidden="true">＋</span><span>Partner desk</span></Link>}
         </nav>
         {state.profile.role === "student" && <><div className="side-section-label side-section-partners">PARTNER TOOLS</div><nav className="side-nav" aria-label="Partner navigation"><Link className={`side-link ${activeFor(pathname, "/partner") ? "active" : ""}`} href="/partner"><span className="side-glyph" aria-hidden="true">＋</span><span>Partner desk</span></Link></nav></>}
         <div className="sidebar-spacer" />
-        <div className="profile-row"><span className="profile-avatar">{state.profile.name.slice(0,1).toUpperCase()}</span><span className="profile-copy">{state.profile.name}<small>{state.profile.role === "partner" ? state.profile.organization || "Operator workspace" : state.profile.role === "reviewer" ? "Reviewer workspace" : state.profile.role === "admin" ? "Administrator" : "Participant workspace"}</small></span><button className="more-button" aria-label="Clear workspace data" onClick={handleReset}>···</button></div>
+        <div className="profile-row" aria-label="Profile">
+          <span className="profile-avatar" aria-hidden="true">{state.profile.name.slice(0,1).toUpperCase()}</span>
+          <span className="profile-copy">
+            <strong>{state.profile.name}</strong>
+            <small>{state.profile.email || "Email not provided"}</small>
+            <small>{state.profile.organization || "Organization not provided"}</small>
+          </span>
+          <div className="profile-actions">
+            <button className="profile-signout" onClick={handleSignOut}>Sign out</button>
+            <button className="more-button" aria-label="Clear workspace data" onClick={handleReset}>···</button>
+          </div>
+        </div>
       </aside>
 
       <main className="main-column">
         <header className="topbar">
           <div className="topbar-left"><span className="crumb-dot" /><span>Udyam workspace</span><span className="crumb-separator">/</span><span className="crumb-current">{pathname === "/dashboard" ? "Overview" : pathname.split("/")[1]?.replaceAll("-", " ")}</span></div>
-          <div className="topbar-right"><span className="today-label">A shared space for real, reviewed work</span><button className="reset-control" onClick={handleReset} aria-label="Clear Udyam data">Reset</button><button className="topbar-avatar signout-avatar" onClick={handleSignOut} aria-label="Sign out">{state.profile.name.slice(0,1).toUpperCase()}</button></div>
+          <div className="topbar-right">
+            <span className="today-label">A shared space for real, reviewed work</span>
+            <button className="reset-control" onClick={handleReset} aria-label="Clear Udyam data">Reset</button>
+            <div className="profile-menu">
+              <button className="topbar-avatar signout-avatar" onClick={() => setProfileOpen(open => !open)} aria-label="Open profile" aria-expanded={profileOpen}>{state.profile.name.slice(0,1).toUpperCase()}</button>
+              {profileOpen && <div className="profile-popover" aria-label="Profile details">
+                <strong>{state.profile.name}</strong>
+                <span>{state.profile.email || "Email not provided"}</span>
+                <span>{state.profile.organization || "Organization not provided"}</span>
+                <button className="profile-signout" onClick={handleSignOut}>Sign out</button>
+              </div>}
+            </div>
+          </div>
         </header>
         <div className="page-wrap">{children}</div>
         <footer className="app-footer"><span>Designed for work with real people and clear agreements.</span><span>UDYAM <b>·</b> WORKSPACE</span></footer>
