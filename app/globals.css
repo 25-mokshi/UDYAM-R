@@ -619,3 +619,86 @@ body{font-size:16px;line-height:1.5}
     transform:none!important;
   }
 }
+
+
+/* Glassmorphism refinement — stronger depth, translucency, and edge highlights. */
+.app-root{
+  background:
+    radial-gradient(ellipse at 9% 5%,rgba(195,218,185,.58),transparent 34%),
+    radial-gradient(ellipse at 88% 18%,rgba(218,232,211,.72),transparent 38%),
+    radial-gradient(ellipse at 52% 92%,rgba(233,239,224,.82),transparent 42%),
+    linear-gradient(135deg,#f4f7ef 0%,#edf3e9 48%,#f7f8f3 100%);
+}
+.app-root :is(
+  .panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+  .notification-popover,.profile-popover,.notification-toast,
+  .brief-card,.row-card,.outcome-card,.directory-entry,.stat-card,
+  .empty-state,.draft-row,.role-option,.milestone-card,.directory-card,
+  .form-card,.portfolio-feedback,.note-card
+){
+  background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.58) 52%,rgba(244,249,241,.48) 100%);
+  border:1px solid rgba(255,255,255,.88);
+  outline:1px solid rgba(205,220,199,.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(207,221,202,.34),
+    0 5px 14px rgba(43,72,51,.045),
+    0 18px 42px rgba(43,72,51,.085);
+  -webkit-backdrop-filter:blur(30px) saturate(145%);
+  backdrop-filter:blur(30px) saturate(145%);
+}
+.app-root .sidebar{
+  background:linear-gradient(160deg,rgba(255,255,255,.84),rgba(242,247,238,.68));
+  border-right-color:rgba(255,255,255,.88);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.9),10px 0 34px rgba(39,58,50,.075);
+  -webkit-backdrop-filter:blur(30px) saturate(145%);
+  backdrop-filter:blur(30px) saturate(145%);
+}
+.app-root .topbar{
+  background:linear-gradient(100deg,rgba(255,255,255,.78),rgba(246,250,242,.62));
+  border-bottom-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 10px 30px rgba(39,58,50,.075);
+  -webkit-backdrop-filter:blur(30px) saturate(145%);
+  backdrop-filter:blur(30px) saturate(145%);
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain){
+  background:rgba(255,255,255,.76);
+  border-color:rgba(205,218,200,.85);
+  box-shadow:inset 0 1px 3px rgba(39,58,50,.035),0 3px 10px rgba(39,58,50,.025);
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain):focus{
+  background:rgba(255,255,255,.94);
+  border-color:#8faa86;
+  box-shadow:0 0 0 3px rgba(126,157,111,.16),0 7px 18px rgba(39,58,50,.06);
+}
+.app-root .notification-popover-head{
+  background:rgba(249,252,246,.88);
+  border-bottom-color:rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+@media(hover:hover) and (pointer:fine){
+  .app-root :is(
+    .panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.stat-card,
+    .draft-row,.role-option,.milestone-card,.directory-card
+  ):hover{
+    border-color:rgba(255,255,255,.98);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,1),
+      0 8px 18px rgba(43,72,51,.055),
+      0 22px 48px rgba(43,72,51,.13);
+  }
+}
+@media(prefers-reduced-transparency:reduce){
+  .app-root :is(
+    .panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+    .notification-popover,.profile-popover,.notification-toast,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.stat-card,
+    .empty-state,.draft-row,.role-option,.milestone-card,.directory-card
+  ){
+    background:rgba(255,255,255,.96);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
