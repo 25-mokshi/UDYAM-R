@@ -940,3 +940,144 @@ body{font-size:16px;line-height:1.5}
     .project-list-row,.project-row-middle,.activity-record,.button,
     .notification-bell,.side-link):hover{transform:none}
 }
+
+
+/* Editorial glass atmosphere — richer refraction without decorative clutter. */
+.app-root{
+  background:
+    radial-gradient(ellipse 34rem 28rem at 7% 3%,rgba(174,211,164,.42),transparent 72%),
+    radial-gradient(ellipse 38rem 34rem at 92% 14%,rgba(205,225,195,.56),transparent 72%),
+    radial-gradient(ellipse 32rem 26rem at 72% 88%,rgba(221,231,201,.5),transparent 72%),
+    linear-gradient(135deg,#f0f6ed 0%,#eaf2e7 45%,#f7f9f4 100%);
+}
+.app-root .main-column{
+  position:relative;
+  isolation:isolate;
+  background:rgba(242,247,238,.24);
+}
+.app-root .main-column::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 280px 240px at 88% 19%,rgba(255,255,255,.62),transparent 72%),
+    radial-gradient(ellipse 360px 300px at 8% 48%,rgba(185,215,176,.22),transparent 74%),
+    radial-gradient(ellipse 320px 260px at 76% 83%,rgba(255,255,255,.44),transparent 72%);
+}
+.app-root .page-wrap{
+  position:relative;
+}
+.app-root .sidebar{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.96),transparent 58%),
+    linear-gradient(155deg,rgba(255,255,255,.78),rgba(232,242,229,.58));
+  -webkit-backdrop-filter:blur(42px) saturate(175%);
+  backdrop-filter:blur(42px) saturate(175%);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.95),18px 0 48px rgba(31,72,49,.09);
+}
+.app-root .topbar{
+  background:linear-gradient(105deg,rgba(255,255,255,.76),rgba(248,251,245,.5));
+  -webkit-backdrop-filter:blur(40px) saturate(175%);
+  backdrop-filter:blur(40px) saturate(175%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 14px 38px rgba(39,58,50,.075);
+}
+.app-root :is(.panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+  .notification-popover,.profile-popover,.notification-toast,.brief-card,
+  .row-card,.outcome-card,.directory-entry,.directory-card,.stat-card,
+  .empty-state,.draft-row,.role-option,.milestone-card,.portfolio-feedback,
+  .note-card,.acceptance-panel,.handover-block,.team-member,.project-list-row,
+  .project-row-middle,.activity-record){
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.48) 46%,rgba(235,245,231,.48) 100%);
+  border:1px solid rgba(255,255,255,.98);
+  outline:1px solid rgba(180,207,172,.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 1px 0 0 rgba(255,255,255,.58),
+    inset 0 -1px 0 rgba(188,211,181,.35),
+    0 8px 20px rgba(36,70,48,.055),
+    0 22px 55px rgba(36,70,48,.085);
+  -webkit-backdrop-filter:blur(34px) saturate(165%);
+  backdrop-filter:blur(34px) saturate(165%);
+}
+.app-root .stat-card{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.92),transparent 62%),
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(239,247,235,.56));
+}
+.app-root .stat-card::after{
+  content:"";
+  position:absolute;
+  width:110px;
+  height:110px;
+  right:-48px;
+  bottom:-66px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.62);
+  box-shadow:0 0 0 12px rgba(255,255,255,.09),0 0 0 25px rgba(255,255,255,.055);
+  pointer-events:none;
+}
+.app-root .welcome-panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 250px 200px at 91% 4%,rgba(224,239,188,.2),transparent 75%),
+    radial-gradient(ellipse 350px 240px at 100% 100%,rgba(119,169,131,.3),transparent 72%),
+    linear-gradient(118deg,#1f4c3d 0%,#285b49 55%,#347057 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(8,44,31,.28),0 22px 50px rgba(31,78,56,.2);
+}
+.app-root .welcome-panel::before{
+  border-color:rgba(244,248,222,.2);
+  box-shadow:0 0 0 30px rgba(237,246,214,.045),0 0 0 64px rgba(237,246,214,.03),0 0 0 100px rgba(237,246,214,.018);
+}
+.app-root .welcome-panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 38%,rgba(255,255,255,.055));
+  pointer-events:none;
+}
+.app-root .welcome-still-life{filter:drop-shadow(0 18px 26px rgba(7,35,25,.2))}
+.app-root .still-sheet{
+  background:linear-gradient(145deg,#fff5d9,#e9e1bd);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 16px 34px rgba(8,39,27,.25);
+}
+.app-root .still-sun{
+  box-shadow:0 0 0 10px rgba(255,255,255,.055),0 0 0 22px rgba(255,255,255,.035);
+}
+.app-root :is(.button-light,.button-quiet,.notification-bell,.topbar-avatar,.more-button){
+  -webkit-backdrop-filter:blur(20px) saturate(155%);
+  backdrop-filter:blur(20px) saturate(155%);
+}
+.app-root .button-light{
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(233,244,228,.72));
+  border-color:rgba(255,255,255,.98);
+  box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(24,69,47,.1);
+}
+.app-root .button-quiet{
+  background:rgba(255,255,255,.42);
+  border-color:rgba(255,255,255,.72);
+}
+.app-root :is(.panel,.stat-card,.form-card,.brief-card,.row-card,.outcome-card,
+  .directory-card,.directory-entry,.milestone-card,.note-card,.acceptance-panel){
+  border-radius:12px;
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain){
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(246,250,243,.58));
+  border-color:rgba(255,255,255,.96);
+  box-shadow:inset 0 1px 3px rgba(35,65,46,.045),0 5px 14px rgba(35,65,46,.045);
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain):focus{
+  background:rgba(255,255,255,.94);
+  border-color:#86a77d;
+  box-shadow:0 0 0 4px rgba(126,157,111,.16),0 10px 24px rgba(39,58,50,.075);
+}
+@media(prefers-reduced-transparency:reduce){
+  .app-root .main-column::before{display:none}
+  .app-root .main-column,.app-root .sidebar,.app-root .topbar{background:#f4f7f1}
+}
