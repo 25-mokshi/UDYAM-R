@@ -2,6 +2,7 @@ export type BriefStatus = "draft" | "published" | "closed";
 export type Commitment = "paid" | "stipend" | "volunteer";
 export type ApplicationStatus = "pending" | "accepted" | "declined";
 export type ProjectStatus = "in_progress" | "ready_for_review" | "accepted";
+export type MilestoneStatus = "pending" | "in_progress" | "completed";
 
 export interface Brief {
   id: string;
@@ -14,8 +15,11 @@ export interface Brief {
   effortHours: number;
   deadline: string;
   reviewerName: string;
+  reviewerEmail: string;
   reviewerCommitment: string;
   acceptanceCriteria: string[];
+  milestones: { id: string; title: string; dueDate: string }[];
+  clientEmail?: string;
   clientConfirmed: boolean;
   status: BriefStatus;
   createdAt: string;
@@ -25,6 +29,7 @@ export interface Application {
   id: string;
   briefId: string;
   learnerName: string;
+  learnerEmail?: string;
   contribution: string;
   consentToShare: boolean;
   status: ApplicationStatus;
@@ -37,6 +42,16 @@ export interface CheckIn {
   author: string;
   body: string;
   createdAt: string;
+}
+
+export interface Milestone {
+  id: string;
+  title: string;
+  dueDate: string;
+  status: MilestoneStatus;
+  updates: CheckIn[];
+  updatedAt?: string;
+  completedAt?: string;
 }
 
 export interface Feedback {
@@ -55,16 +70,34 @@ export interface Project {
   briefContext: string;
   deliverable: string;
   learnerName: string;
+  learnerEmail?: string;
   teamMembers: string[];
+  teamEmails?: string[];
   reviewerName: string;
+  reviewerEmail: string;
+  clientEmail?: string;
   reviewerCommitment: string;
   acceptanceCriteria: { id: string; label: string; complete: boolean }[];
+  milestones: Milestone[];
   checkIns: CheckIn[];
   feedback: Feedback[];
   deliverableUrl: string;
   status: ProjectStatus;
   createdAt: string;
   acceptedAt?: string;
+  portfolioIncludedFor?: string[];
+}
+
+export interface Notification {
+  id: string;
+  recipientRole: WorkspaceProfile["role"];
+  recipientEmail?: string;
+  title: string;
+  body: string;
+  href: string;
+  projectId?: string;
+  createdAt: string;
+  readAt?: string;
 }
 
 export interface Opportunity {
@@ -102,6 +135,7 @@ export interface UdyamState {
   projects: Project[];
   opportunities: Opportunity[];
   opportunityActivity: OpportunityActivity[];
+  notifications: Notification[];
 }
 
 export const EMPTY_STATE: UdyamState = {
@@ -111,6 +145,7 @@ export const EMPTY_STATE: UdyamState = {
   projects: [],
   opportunities: [],
   opportunityActivity: [],
+  notifications: [],
 };
 
 export function createId(): string {
@@ -123,4 +158,53 @@ export function formatDate(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Date not set";
   return new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" }).format(date);
+}
+
+export function createNotification(
+  recipientRole: Notification["recipientRole"],
+  recipientEmail: string | undefined,
+  title: string,
+  body: string,
+  href: string,
+  projectId?: string,
+): Notification {
+  return {
+    id: createId(),
+    recipientRole,
+    recipientEmail: recipientEmail?.trim().toLowerCase(),
+    title,
+    body,
+    href,
+    projectId,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+export function isBriefReviewer(brief: Brief, profile: WorkspaceProfile | null): boolean {
+  if (!profile || profile.role !== "reviewer") return false;
+  return brief.reviewerEmail
+    ? profile.email?.trim().toLowerCase() === brief.reviewerEmail.trim().toLowerCase()
+    : profile.name.trim().toLowerCase() === brief.reviewerName.trim().toLowerCase();
+}
+
+export function isAssignedReviewer(project: Project, profile: WorkspaceProfile | null): boolean {
+  if (!profile || profile.role !== "reviewer") return false;
+  return project.reviewerEmail
+    ? profile.email?.trim().toLowerCase() === project.reviewerEmail.trim().toLowerCase()
+    : profile.name.trim().toLowerCase() === project.reviewerName.trim().toLowerCase();
+}
+
+export function isProjectStudent(project: Project, profile: WorkspaceProfile | null): boolean {
+  if (!profile || profile.role !== "student") return false;
+  const email = profile.email?.trim().toLowerCase();
+  const assignedEmails = project.teamEmails ?? (project.learnerEmail ? [project.learnerEmail] : []);
+  if (email && assignedEmails.length) return assignedEmails.some(item => item.trim().toLowerCase() === email);
+  return project.teamMembers.includes(profile.name) || project.learnerName === profile.name;
+}
+
+export function isProjectClientRepresentative(project: Project, profile: WorkspaceProfile | null): boolean {
+  if (!profile || profile.role !== "partner") return false;
+  return project.clientEmail
+    ? project.clientEmail.trim().toLowerCase() === profile.email?.trim().toLowerCase()
+    : project.partnerName === profile.organization;
 }

@@ -11,6 +11,7 @@ const stateSchema = z.object({
   projects: z.array(z.any()),
   opportunities: z.array(z.any()),
   opportunityActivity: z.array(z.any()),
+  notifications: z.array(z.any()).optional(),
 });
 
 interface StoreContextValue {
@@ -29,7 +30,7 @@ function readSavedState(): UdyamState {
     if (!raw) return EMPTY_STATE;
     const parsed: unknown = JSON.parse(raw);
     const result = stateSchema.safeParse(parsed);
-    return result.success ? ({ ...EMPTY_STATE, ...result.data, profile: result.data.profile ?? null } as UdyamState) : EMPTY_STATE;
+    return result.success ? ({ ...EMPTY_STATE, ...result.data, profile: result.data.profile ?? null, notifications: result.data.notifications ?? [] } as UdyamState) : EMPTY_STATE;
   } catch {
     return EMPTY_STATE;
   }

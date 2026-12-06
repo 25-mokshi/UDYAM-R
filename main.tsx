@@ -30,7 +30,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/projects/:id" element={<ProjectDetailPage />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/opportunities" element={<OpportunitiesPage />} />
-            <Route path="/partner" element={<PartnerDeskPage />} />
+            <Route path="/client-representative" element={<PartnerDeskPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AppShell>
