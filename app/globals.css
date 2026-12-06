@@ -702,3 +702,241 @@ body{font-size:16px;line-height:1.5}
     backdrop-filter:none;
   }
 }
+
+
+/* Premium glass layer — dashboard, navigation, forms and supporting surfaces. */
+.app-root{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(188,215,178,.52),transparent 34%),
+    radial-gradient(ellipse at 91% 12%,rgba(211,230,205,.68),transparent 38%),
+    radial-gradient(ellipse at 54% 100%,rgba(232,239,222,.8),transparent 45%),
+    linear-gradient(135deg,#f3f7ef 0%,#edf3e9 48%,#f8f9f5 100%);
+}
+.app-root .main-column{
+  background:
+    radial-gradient(ellipse at 84% 8%,rgba(255,255,255,.52),transparent 34%),
+    linear-gradient(155deg,rgba(247,250,244,.46),rgba(237,243,232,.22));
+}
+.app-root .sidebar{
+  background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(239,246,235,.66));
+  border-right:1px solid rgba(255,255,255,.92);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.92),12px 0 36px rgba(36,68,47,.075);
+  -webkit-backdrop-filter:blur(34px) saturate(155%);
+  backdrop-filter:blur(34px) saturate(155%);
+}
+.app-root .topbar{
+  position:relative;
+  z-index:4;
+  background:linear-gradient(100deg,rgba(255,255,255,.78),rgba(246,250,242,.58));
+  border-bottom:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 10px 32px rgba(39,58,50,.065);
+  -webkit-backdrop-filter:blur(32px) saturate(150%);
+  backdrop-filter:blur(32px) saturate(150%);
+}
+.app-root .side-link{
+  position:relative;
+  border:1px solid transparent;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.app-root .side-link.active{
+  background:linear-gradient(115deg,rgba(221,236,215,.88),rgba(255,255,255,.62));
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 5px 16px rgba(40,91,73,.09);
+}
+.app-root .side-link:hover:not(.active){
+  background:rgba(255,255,255,.58);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(39,58,50,.045);
+}
+.app-root .profile-row{border-top-color:rgba(255,255,255,.88)}
+.app-root .local-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(232,241,226,.54));
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px rgba(39,58,50,.055);
+}
+.app-root :is(
+  .panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+  .notification-popover,.profile-popover,.notification-toast,
+  .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+  .stat-card,.empty-state,.draft-row,.role-option,.milestone-card,
+  .portfolio-feedback,.note-card,.acceptance-panel,.handover-block,
+  .team-member,.project-list-row,.project-row-middle,.activity-record
+){
+  background:linear-gradient(140deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.63) 54%,rgba(242,248,238,.54) 100%);
+  border:1px solid rgba(255,255,255,.94);
+  outline:1px solid rgba(197,216,190,.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.99),
+    inset 0 -1px 0 rgba(206,222,199,.32),
+    0 5px 14px rgba(39,58,50,.045),
+    0 18px 42px rgba(39,58,50,.075);
+  -webkit-backdrop-filter:blur(28px) saturate(148%);
+  backdrop-filter:blur(28px) saturate(148%);
+}
+.app-root .stat-card{
+  position:relative;
+  overflow:hidden;
+  min-height:116px;
+  padding:16px 17px;
+}
+.app-root .stat-card::before,
+.app-root .panel::before,
+.app-root .form-card::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);
+  pointer-events:none;
+}
+.app-root .stat-card strong{
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.app-root .welcome-panel{
+  border:1px solid rgba(223,239,215,.3);
+  background:
+    radial-gradient(circle at 84% 18%,rgba(223,239,180,.16),transparent 24%),
+    radial-gradient(circle at 100% 100%,rgba(111,159,119,.28),transparent 42%),
+    linear-gradient(118deg,#204d3e 0%,#285b49 55%,#326b54 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(13,55,39,.2),0 18px 42px rgba(30,75,55,.18);
+}
+.app-root .welcome-panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(115deg,rgba(255,255,255,.075),transparent 42%,rgba(255,255,255,.035));
+  pointer-events:none;
+}
+.app-root .welcome-button{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 7px 18px rgba(13,48,34,.18);
+}
+.app-root :is(.panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+  .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+  .stat-card,.empty-state,.draft-row,.role-option,.milestone-card,
+  .portfolio-feedback,.note-card,.acceptance-panel,.handover-block,
+  .team-member,.project-list-row,.project-row-middle,.activity-record){
+  position:relative;
+  transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,border-color .24s ease;
+}
+.app-root .panel-heading{position:relative}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain){
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(199,215,193,.88);
+  border-radius:8px;
+  box-shadow:inset 0 1px 3px rgba(39,58,50,.035),0 4px 12px rgba(39,58,50,.025);
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain):hover{
+  border-color:rgba(145,174,136,.9);
+  background:rgba(255,255,255,.84);
+}
+.app-root :is(.field input,.field select,.field textarea,.search-input,.select-plain):focus{
+  background:rgba(255,255,255,.96);
+  border-color:#86a77d;
+  box-shadow:0 0 0 3px rgba(126,157,111,.17),0 8px 22px rgba(39,58,50,.065);
+}
+.app-root .button{
+  border-radius:8px;
+  background:linear-gradient(135deg,#326c54,#245540);
+  border-color:rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px rgba(31,83,59,.15);
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+.app-root .button-light{
+  color:#42634d;
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,246,235,.8));
+  border-color:rgba(255,255,255,.96);
+  box-shadow:inset 0 1px 0 #fff,0 5px 15px rgba(39,58,50,.065);
+}
+.app-root .button-quiet{
+  background:rgba(255,255,255,.34);
+  border-color:rgba(255,255,255,.5);
+  box-shadow:none;
+}
+.app-root :is(.status,.tag,.activity-pill,.filter-tab){
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72);
+}
+.app-root .notification-bell{
+  background:rgba(255,255,255,.68);
+  border-color:rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff,0 5px 16px rgba(39,58,50,.06);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.app-root .notification-popover{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,249,241,.88));
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 22px 58px rgba(35,65,46,.18),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(32px) saturate(150%);
+  backdrop-filter:blur(32px) saturate(150%);
+}
+.app-root .notification-popover-head{
+  background:rgba(249,252,246,.88);
+  border-bottom-color:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  backdrop-filter:blur(24px) saturate(145%);
+}
+.app-root .profile-popover{
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(242,248,238,.9));
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 22px 54px rgba(35,65,46,.17),inset 0 1px 0 #fff;
+  -webkit-backdrop-filter:blur(30px) saturate(150%);
+  backdrop-filter:blur(30px) saturate(150%);
+}
+.app-root .app-footer{border-top-color:rgba(255,255,255,.8)}
+@media(hover:hover) and (pointer:fine){
+  .app-root :is(.panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+    .stat-card,.draft-row,.role-option,.milestone-card,.portfolio-feedback,
+    .note-card,.acceptance-panel,.handover-block,.team-member,
+    .project-list-row,.project-row-middle,.activity-record):hover{
+    transform:translateY(-3px);
+    border-color:rgba(255,255,255,1);
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(39,58,50,.065),0 24px 52px rgba(39,58,50,.12);
+  }
+  .app-root :is(.button,.notification-bell,.reset-control,.more-button,.topbar-avatar,.profile-signout):not(:disabled):hover{
+    transform:translateY(-2px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px rgba(31,83,59,.2);
+  }
+}
+@media(min-width:761px){
+  .app-root .sidebar{position:sticky}
+}
+@media(max-width:760px){
+  .app-root .sidebar{
+    background:linear-gradient(100deg,rgba(255,255,255,.88),rgba(239,246,235,.82));
+    border-top:1px solid rgba(255,255,255,.96);
+    box-shadow:0 -10px 30px rgba(39,58,50,.09),inset 0 1px 0 #fff;
+    -webkit-backdrop-filter:blur(30px) saturate(150%);
+    backdrop-filter:blur(30px) saturate(150%);
+  }
+  .app-root .side-link.active{box-shadow:inset 0 1px 0 #fff,0 3px 12px rgba(40,91,73,.08)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .app-root :is(.sidebar,.topbar,.panel,.detail-section,.form-card,.next-step-list,
+    .filter-panel,.notification-popover,.profile-popover,.notification-toast,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+    .stat-card,.empty-state,.draft-row,.role-option,.milestone-card,
+    .portfolio-feedback,.note-card,.acceptance-panel,.handover-block,
+    .team-member,.project-list-row,.project-row-middle,.activity-record){
+    background:rgba(255,255,255,.97);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .app-root :is(.panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+    .stat-card,.draft-row,.role-option,.milestone-card,.portfolio-feedback,
+    .note-card,.acceptance-panel,.handover-block,.team-member,
+    .project-list-row,.project-row-middle,.activity-record,.button,
+    .notification-bell,.side-link){transition:none}
+  .app-root :is(.panel,.detail-section,.form-card,.next-step-list,.filter-panel,
+    .brief-card,.row-card,.outcome-card,.directory-entry,.directory-card,
+    .stat-card,.draft-row,.role-option,.milestone-card,.portfolio-feedback,
+    .note-card,.acceptance-panel,.handover-block,.team-member,
+    .project-list-row,.project-row-middle,.activity-record,.button,
+    .notification-bell,.side-link):hover{transform:none}
+}
