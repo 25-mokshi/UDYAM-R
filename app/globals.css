@@ -2675,3 +2675,212 @@ body::before{
   .app-root :is(.brief-card,.row-card,.directory-card,.draft-row,.stat-card),
   .journey-card,.principle-list article{transition:none;transform:none}
 }
+
+
+/* ==========================================================================
+   UDYAM — Sage & Alabaster Light Glassmorphism system
+   Visual-only layer. Existing routes, components, state and handlers unchanged.
+   ========================================================================== */
+:root{
+  --paper:#8A9E93;
+  --surface:rgba(250,252,250,.78);
+  --surface-soft:rgba(255,255,255,.62);
+  --ink:#18241E;
+  --ink-soft:#46594F;
+  --muted:#46594F;
+  --line:rgba(255,255,255,.85);
+  --forest:#45735B;
+  --forest-dark:#365C48;
+  --forest-wash:rgba(69,115,91,.10);
+  --sage:#A9B9B0;
+  --sage-deep:#7F9489;
+  --gold:#F5A623;
+  --gold-wash:rgba(245,166,35,.16);
+  --shadow:0 20px 44px -12px rgba(24,38,31,.14),inset 0 1px 1px rgba(255,255,255,.95);
+  --glass-shell-bg:rgba(250,252,250,.78);
+  --glass-card-bg:rgba(255,255,255,.62);
+}
+html,body{min-height:100%;background:#8A9E93;color:#18241E}
+body{
+  background:
+    radial-gradient(ellipse 36rem 32rem at 2% 4%,rgba(255,255,255,.25),transparent 72%),
+    radial-gradient(ellipse 32rem 28rem at 96% 92%,rgba(245,166,35,.14),transparent 72%),
+    linear-gradient(135deg,#8A9E93 0%,#A9B9B0 50%,#7F9489 100%);
+  background-attachment:fixed;
+}
+.app-root{
+  position:relative;
+  isolation:isolate;
+  background:transparent;
+}
+.app-root::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 34rem 28rem at 8% 8%,rgba(255,255,255,.25),transparent 72%),
+    radial-gradient(ellipse 30rem 26rem at 92% 88%,rgba(245,166,35,.14),transparent 74%),
+    radial-gradient(ellipse 26rem 24rem at 72% 35%,rgba(255,255,255,.10),transparent 76%);
+  filter:blur(22px);
+}
+.app-root .sidebar,
+.app-root .topbar,
+.app-root .login-panel,
+.app-root .notification-popover,
+.app-root .profile-popover{
+  background:rgba(250,252,250,.78);
+  border:1px solid rgba(255,255,255,.90);
+  border-top:1.5px solid #fff;
+  box-shadow:0 20px 44px -12px rgba(24,38,31,.14),inset 0 1px 1px rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.app-root .sidebar{border-left:0;border-bottom:0;border-radius:0 24px 24px 0}
+.app-root .topbar{border-left:0;border-right:0;border-radius:0 0 18px 18px}
+.app-root .main-column{background:transparent}
+.app-root .page-wrap{color:#18241E}
+.app-root :is(.panel,.detail-section,.form-card,.directory-intro,.filter-panel,.acceptance-panel,.handover-block,.portfolio-feedback){
+  background:rgba(250,252,250,.78);
+  border:1px solid rgba(255,255,255,.90);
+  border-top:1.5px solid #fff;
+  border-radius:24px;
+  box-shadow:0 20px 44px -12px rgba(24,38,31,.14),inset 0 1px 1px rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.app-root :is(.brief-card,.row-card,.directory-card,.draft-row,.stat-card,.portfolio-summary,.note-card,.milestone-card,.team-member,.application-row,.outcome-card,.project-list-row,.activity-record,.empty-state){
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:16px;
+  box-shadow:0 12px 30px -14px rgba(24,38,31,.13),inset 0 1px rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.app-root :is(.brief-card,.row-card,.directory-card,.draft-row,.stat-card,.portfolio-summary,.note-card,.milestone-card,.team-member,.application-row,.outcome-card,.project-list-row,.activity-record):hover{
+  background:rgba(255,255,255,.88);
+  border-color:rgba(255,255,255,.98);
+  box-shadow:0 18px 34px -14px rgba(24,38,31,.17),inset 0 1px #fff;
+}
+.app-root :is(h1,h2,h3,h4,h5,h6,strong,b,.stat-value,.stat-card strong,.stat-card h2,.stat-card h3,.row-copy h2,.row-copy h3,.brand-name,.profile-copy,.panel-heading h2,.panel-heading h3,.section-heading h2,.page-heading h1){
+  color:#18241E;
+}
+.app-root :is(p,.muted,.small,.tiny,.eyebrow,.page-heading p,.section-heading p,.panel-heading p,.stat-label,.stat-note,.stat-card p,.stat-card small,.brief-summary,.partner-line,.brief-card-bottom,.row-copy p,.directory-card p,.directory-details,.directory-checker,.checked-date,.application-meta,.application-row p,.outcome-body p,.outcome-footer,.field-help,.check-row,.checkbox-consent,.meta-list dt,.criteria-list li,.note-card p,.note-card small,.feedback-meta,.quiet-empty,.notification-list p,.notification-empty,.directory-route span,.consent-footer,.subtle,.topbar-left,.topbar-right,.crumb-current,.today-label){
+  color:#46594F;
+}
+.app-root .side-section-label{color:#46594F}
+.app-root .side-link{color:#46594F}
+.app-root .side-link:hover{color:#18241E;background:rgba(69,115,91,.10)}
+.app-root .side-link.active{color:#2A4B3A;background:rgba(69,115,91,.14)}
+.app-root .side-link.active .side-glyph{color:#45735B}
+.app-root .brand-name>span{color:#F5A623}
+.app-root .brand-name small,.app-root .profile-copy small,.app-root .local-card p{color:#46594F}
+.app-root .page-heading h1{color:#18241E}
+.app-root .eyebrow,.app-root .field label,.app-root .field-label,.app-root .side-section-label{color:#46594F}
+.app-root .button:not(.button-light):not(.button-quiet){
+  color:#fff;
+  background:#45735B;
+  border-color:#45735B;
+}
+.app-root .button:not(.button-light):not(.button-quiet):hover{
+  color:#fff;background:#365C48;border-color:#365C48;
+}
+.app-root .button-light,.app-root .button-quiet{
+  color:#2A4B3A;
+  font-weight:700;
+  background:rgba(69,115,91,.10);
+  border:1px solid rgba(69,115,91,.30);
+  text-shadow:none;
+}
+.app-root .button-light:hover,.app-root .button-quiet:hover{
+  color:#1D3528;background:rgba(69,115,91,.17);border-color:rgba(69,115,91,.42);
+}
+.app-root :is(input,textarea,select,.search-input,.select-plain){
+  color:#18241E;
+  background:rgba(255,255,255,.85);
+  border:1px solid rgba(24,36,30,.14);
+}
+.app-root :is(input,textarea,select,.search-input,.select-plain)::placeholder{color:#5C6E64;opacity:1}
+.app-root :is(input,textarea,select,.search-input,.select-plain):focus{
+  color:#18241E;background:rgba(255,255,255,.94);
+  border-color:#45735B;
+  box-shadow:0 0 0 3px rgba(69,115,91,.18);
+}
+.app-root .field-help,.app-root .check-row,.app-root .checkbox-consent{color:#46594F}
+.app-root .progress-line{background:rgba(69,115,91,.14)}
+.app-root .progress-line span{background:#F5A623}
+.app-root :is(.status-amber,.tag,.directory-stamp,.activity-pill){color:#7A5000}
+.app-root .status-amber{background:rgba(245,166,35,.16)}
+.app-root .status-green{color:#2A4B3A;background:rgba(69,115,91,.13)}
+.app-root .status-coral{color:#8D4938}
+.app-root .local-card,.app-root .local-notice{background:rgba(255,255,255,.58);border-color:rgba(255,255,255,.85);color:#2A4B3A}
+.app-root .welcome-panel{
+  background:radial-gradient(ellipse at 90% 8%,rgba(245,166,35,.20),transparent 38%),linear-gradient(135deg,#45735B 0%,#365C48 100%);
+}
+.app-root .welcome-panel :is(h1,h2,h3,p,.eyebrow,.welcome-eyebrow,.welcome-copy){color:#fff}
+.app-root .welcome-panel p{color:rgba(255,255,255,.88)}
+.app-root .welcome-panel :is(.button,.button-light,.button-quiet,.welcome-button){
+  color:#1D3528;background:#fff;border:1px solid #fff;text-shadow:none;
+}
+.app-root .welcome-panel :is(.button,.button-light,.button-quiet,.welcome-button):hover{color:#1D3528;background:#f3f7f3}
+.app-root .notification-popover,.app-root .profile-popover{background:rgba(250,252,250,.94)}
+.public-site{
+  color:#18241E;
+  background:
+    radial-gradient(ellipse 36rem 32rem at 2% 4%,rgba(255,255,255,.25),transparent 72%),
+    radial-gradient(ellipse 32rem 28rem at 96% 92%,rgba(245,166,35,.14),transparent 72%),
+    linear-gradient(135deg,#8A9E93 0%,#A9B9B0 50%,#7F9489 100%);
+}
+.public-site :is(.public-hero-copy h1,.public-section-intro h2,.public-principles h2){color:#18241E}
+.public-site :is(.public-hero-copy p,.public-section-intro p,.public-principles p){color:#34483D}
+.public-site :is(.public-kicker,.eyebrow){color:#2A4B3A}
+.public-nav,.public-ribbon,.journey-card,.principle-list article,.art-note,.art-board,.public-proof{
+  background:rgba(250,252,250,.78);
+  border:1px solid rgba(255,255,255,.90);
+  border-top:1.5px solid #fff;
+  box-shadow:0 20px 44px -12px rgba(24,38,31,.14),inset 0 1px 1px rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.public-nav nav a,.public-ribbon,.journey-card p,.principle-list p,.art-note small,.art-board-content small,.art-board-content span,.art-task small{color:#46594F}
+.public-site .button{background:#45735B;border-color:#45735B;color:#fff}
+.public-site .button:hover{background:#365C48;border-color:#365C48;color:#fff}
+.public-cta,.login-story{
+  background:radial-gradient(ellipse at 90% 8%,rgba(245,166,35,.18),transparent 38%),linear-gradient(135deg,#45735B 0%,#365C48 100%);
+}
+.public-cta :is(h2,p,.eyebrow),.login-story :is(h1,h2,p,.eyebrow,.welcome-eyebrow,.login-story-footer){color:#fff}
+.public-cta p,.login-story-copy p,.login-story-footer{color:rgba(255,255,255,.88)}
+.login-layout{
+  color:#18241E;
+  background:
+    radial-gradient(ellipse 36rem 32rem at 2% 4%,rgba(255,255,255,.25),transparent 72%),
+    radial-gradient(ellipse 32rem 28rem at 96% 92%,rgba(245,166,35,.14),transparent 72%),
+    linear-gradient(135deg,#8A9E93 0%,#A9B9B0 50%,#7F9489 100%);
+}
+.login-panel{
+  color:#18241E;
+  background:rgba(250,252,250,.78);
+  border:1px solid rgba(255,255,255,.90);
+  border-top:1.5px solid #fff;
+  border-radius:24px;
+  box-shadow:0 20px 44px -12px rgba(24,38,31,.14),inset 0 1px 1px rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.login-panel :is(h1,h2,h3,strong){color:#18241E}
+.login-panel :is(.login-intro,.login-footer,.optional-label,.field label,.role-choice legend,.login-mode-button){color:#46594F}
+.login-panel .field :is(input,select,textarea){background:rgba(255,255,255,.85);color:#18241E;border:1px solid rgba(24,36,30,.14)}
+.login-panel .field :is(input,textarea)::placeholder{color:#5C6E64}
+.login-panel .field :is(input,select,textarea):focus{border-color:#45735B;box-shadow:0 0 0 3px rgba(69,115,91,.18)}
+.login-mode-button.active{color:#2A4B3A;background:rgba(255,255,255,.92);border-color:#fff}
+.role-option{color:#18241E;background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.85)}
+.role-option strong{color:#18241E}
+.role-option small{color:#46594F}
+.role-option:has(input:checked){background:rgba(69,115,91,.13);border-color:rgba(69,115,91,.38)}
+@media(prefers-reduced-transparency:reduce){
+  .app-root .sidebar,.app-root .topbar,.app-root :is(.panel,.detail-section,.form-card,.brief-card,.row-card,.directory-card,.draft-row,.notification-popover,.profile-popover,.stat-card,.portfolio-summary),.public-nav,.journey-card,.principle-list article,.login-panel{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(250,252,250,.97);
+  }
+}
