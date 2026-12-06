@@ -1884,3 +1884,176 @@ button,input,select,textarea{color:inherit}
 @media(prefers-reduced-motion:reduce){
   .brief-card,.row-card,.directory-card,.draft-row,.role-option{transition:none}
 }
+
+
+/* ============================================================
+   CONTRAST & LEGIBILITY PASS — all routes
+   Keep semantic brand/status colors; strengthen neutral text/surfaces.
+   ============================================================ */
+:root{
+  --text-primary:#fff;
+  --text-secondary:rgba(255,255,255,.84);
+  --text-muted:rgba(255,255,255,.78);
+  --glass-readable:rgba(16,24,21,.72);
+}
+/* Shared chrome: breadcrumbs, utility labels and navigation */
+.topbar,.sidebar{
+  background:linear-gradient(145deg,rgba(16,24,21,.82),rgba(12,20,17,.76));
+}
+.topbar-left,.today-label,.reset-control,.crumb-current,
+.brand-name small,.side-section-label,.side-link,.profile-copy small,
+.more-button,.app-footer{
+  color:rgba(255,255,255,.82);
+}
+.crumb-separator{color:rgba(255,255,255,.64)}
+.crumb-dot{background:#a9c99c;box-shadow:0 0 9px rgba(169,201,156,.45)}
+.side-link.active{color:#fff}
+.profile-copy,.brand-name{color:#fff}
+.notification-bell,.notification-bell svg{color:#fff;stroke:#fff}
+/* Dashboard and workspace text hierarchy */
+.app-root :is(
+  .page-heading h1,.section-heading h2,.panel-heading h2,.panel-heading h3,
+  .detail-section h2,.empty-state h2,.form-card h2,.stat-card strong,
+  .stat-card h2,.stat-card h3,.stat-value,.row-copy h2,.row-copy h3,
+  .brief-card h2,.directory-entry-title,.outcome-body h2,
+  .application-row h3,.draft-row h3,.welcome-copy h1,.welcome-copy h2,
+  .panel-heading strong,.meta-list dd,.criteria-list strong
+){
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.app-root :is(
+  .page-heading p,.section-heading p,.panel-heading p,.stat-label,
+  .stat-note,.stat-card p,.stat-card small,.muted,.tiny,.subtle,
+  .brief-summary,.partner-line,.brief-card-bottom,.row-copy p,
+  .directory-details,.directory-checker,.checked-date,
+  .application-meta,.application-row p,.outcome-body p,.outcome-footer,
+  .field-help,.check-row,.checkbox-consent,.meta-list dt,
+  .criteria-list li,.note-card p,.note-card small,.feedback-meta,
+  .quiet-empty,.notification-list p,.notification-empty,
+  .directory-route span,.consent-footer,.profile-copy small
+){
+  color:rgba(255,255,255,.8);
+}
+.app-root :is(.stat-label,.eyebrow,.side-section-label,.field label,.field-label){
+  color:rgba(255,255,255,.86);
+  letter-spacing:.075em;
+}
+.app-root :is(.stat-card,.portfolio-summary,.panel,.detail-section,.form-card,
+  .filter-panel,.brief-card,.row-card,.directory-card,.draft-row,
+  .outcome-card,.milestone-card,.team-member,.application-row,
+  .activity-record,.note-card,.empty-state,.directory-intro,.directory-entry){
+  background:linear-gradient(145deg,rgba(16,24,21,.76),rgba(16,24,21,.66) 58%,rgba(29,71,57,.28));
+  border-color:rgba(255,255,255,.16);
+  border-top-color:rgba(255,255,255,.25);
+}
+.app-root :is(.brief-card,.row-card,.directory-card,.draft-row):hover{
+  background:linear-gradient(145deg,rgba(23,34,29,.84),rgba(16,24,21,.74));
+  border-color:rgba(255,255,255,.28);
+}
+/* Hero banners: maintain the green brand surface, add a dark text-safe veil. */
+.app-root .welcome-panel{
+  position:relative;
+  isolation:isolate;
+  background:
+    linear-gradient(90deg,rgba(9,27,20,.32),rgba(9,27,20,.04)),
+    radial-gradient(ellipse at 92% 5%,rgba(181,148,70,.13),transparent 36%),
+    linear-gradient(125deg,#153b2e,#1d4a39 58%,#285b49);
+}
+.app-root .welcome-panel :is(h1,h2,h3,p,.eyebrow,.welcome-eyebrow){
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.app-root .welcome-panel p{color:rgba(255,255,255,.86)}
+.app-root .welcome-panel .welcome-eyebrow{color:#dcebd5}
+/* Buttons and links: especially secondary/ghost actions on green banners. */
+.app-root :is(.button-light,.button-quiet,.welcome-button,.row-arrow){
+  color:#fff;
+  background:rgba(8,20,15,.58);
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 8px 20px rgba(0,0,0,.24);
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.app-root :is(.button-light,.button-quiet,.welcome-button,.row-arrow):hover{
+  color:#fff;
+  background:rgba(8,20,15,.78);
+  border-color:rgba(255,255,255,.52);
+}
+.app-root .button:not(.button-light):not(.button-quiet){
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.app-root :is(.text-link,.back-link){color:#d4e9ca}
+.app-root :is(.text-link,.back-link):hover{color:#fff}
+/* Public landing: high contrast captions, navigation and feature cards. */
+.public-site :is(.public-nav nav a,.public-hero-copy p,.public-section-intro p,
+  .public-principles p,.public-cta p,.public-ribbon,.journey-card p,
+  .principle-list p,.art-board-content small,.art-board-content span,
+  .art-task small,.art-note small,.public-footer){
+  color:rgba(255,255,255,.82);
+}
+.public-site :is(.public-hero-copy h1,.public-section-intro h2,
+  .public-principles h2,.public-cta h2,.journey-card h3,
+  .principle-list h3,.art-board-head b,.art-board-content strong,.art-task b){
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);
+}
+.public-site :is(.journey-card,.principle-list article,.art-note,.art-board,
+  .public-ribbon){
+  background-color:rgba(16,24,21,.72);
+  border-color:rgba(255,255,255,.18);
+}
+.public-site .public-nav{
+  background:rgba(12,20,16,.86);
+}
+.public-site .public-cta{
+  background:
+    linear-gradient(90deg,rgba(8,24,17,.22),rgba(8,24,17,.06)),
+    radial-gradient(ellipse at 92% 8%,rgba(181,148,70,.14),transparent 40%),
+    linear-gradient(125deg,rgba(24,68,51,.96),rgba(31,84,62,.94));
+}
+.public-site .public-text-link{color:#d9ebd1}
+/* Auth: all helper text and field labels remain readable on glass. */
+.login-panel{
+  background:linear-gradient(145deg,rgba(16,24,21,.82),rgba(16,24,21,.74) 62%,rgba(29,71,57,.38));
+}
+.login-panel :is(h1,h2,h3,strong,.role-option strong){color:#fff}
+.login-panel :is(.login-intro,.login-footer,.optional-label,
+  .role-option small,.field-help,.login-form .field label){
+  color:rgba(255,255,255,.82);
+}
+.login-story-copy p,.login-story-footer{color:rgba(255,255,255,.84)}
+.login-mode-button{color:rgba(255,255,255,.82)}
+.login-mode-button.active{color:#fff}
+.login-form .field input::placeholder{color:rgba(255,255,255,.68)}
+.login-panel .button-light,.login-panel .button-quiet{
+  color:#fff;background:rgba(8,20,15,.62);border-color:rgba(255,255,255,.34);
+}
+/* Form controls across every workspace page */
+.app-root :is(input,textarea,select){
+  color:#fff;
+  background-color:rgba(0,0,0,.36);
+  border-color:rgba(255,255,255,.2);
+}
+.app-root :is(input,textarea)::placeholder{color:rgba(255,255,255,.68)}
+.app-root :is(input,textarea,select):focus{
+  border-color:#9fbe91;
+  box-shadow:0 0 0 3px rgba(115,147,107,.3),0 0 20px rgba(115,147,107,.12);
+}
+.app-root select option{color:#fff;background:#142019}
+.app-root .form-banner{
+  color:#fff;
+  background:rgba(16,24,21,.82);
+  border-color:rgba(181,148,70,.42);
+}
+.app-root .form-banner :is(p,strong,span){color:#fff}
+.app-root .warning-card{
+  background:rgba(16,24,21,.82);
+}
+.app-root .warning-card :is(p,strong,span){color:#f4e5bd}
+/* Preserve semantic success/error/status colors; improve contrast without recoloring. */
+.app-root :is(.status,.tag,.directory-stamp,.activity-pill,.form-error,.form-success){
+  text-shadow:0 1px 1px rgba(0,0,0,.22);
+}
+.app-root .form-success{color:#e6f5df}
+.app-root .form-error{color:#ffc1ad}
+.app-root :is(.tag,.directory-stamp,.activity-pill){border-color:rgba(255,255,255,.18)}
